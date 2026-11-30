@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Advent Calendar 2026</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f0f8ff;
+    }
+    h1 {
+      margin-top: 20px;
+      color: #b22222;
+    }
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      max-width: 600px;
+      margin: 20px auto;
+    }
+    .door {
+      background: #ffcc00;
+      border: 2px solid #333;
+      border-radius: 8px;
+      padding: 20px;
+      font-size: 20px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .door:hover {
+      background: #ffa500;
+    }
+    #output {
+      margin-top: 30px;
+      font-size: 18px;
+      padding: 15px;
+      border: 1px solid #333;
+      border-radius: 8px;
+      background: #fff;
+      min-height: 50px;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎄 Advent Calendar 2026 🎄</h1>
+  <div class="calendar" id="calendar"></div>
+  <div id="output">Tap a door to see the message!</div>
+
+  <script>
+    const DOOR_CONTENT = [
+      { to: "Australia", title: "Election Leader", text: "To Australia: With your motto 'We are building in foreign policies', you are far ahead in the polls for the election on December 4! This door says you are strong and you open the whiteboard and canvas for the group." },
+      { to: "Hasi", title: "Vice President Reflection", text: "To Hasi: You served as Vice President in 2026. Even if there is nothing big to be proud of this year, you were part of the government and helped keep things moving forward." },
+      { to: "California", title: "President Message 2026", text: "To California: As President in 2026, you can be proud of the many laws you created for Preply Country! Thank you for shaping our rules and guiding all 20 citizens." },
+      { to: "Lalu", title: "Family Song", text: "To Lalu: You are part of Group 1. This door gives you a line for 2026: 'We laugh, we learn, we stand together.' You bring joy and family feeling to our community." },
+      { to: "Lili", title: "Important Role", text: "To Lili: You are one of the 4th most important people. This door remembers your strong role across the many league seasons in 2026. You help balance fun and duty." },
+      { to: "Otto", title: "Fun Fact – August 14", text: "To Otto: You make everyone laugh! This door remembers August 14, 2026, when Samuel called you the '30-year-old Turtle King' and Tedi told you not to listen to Mom. Now you only listen to Tedi!" },
+      { to: "Henri", title: "Former President Words", text: "To Henri: As the predecessor of California, you led Preply Country with clear words. This door says thank you for your guidance in our meetings. Your motto of fairness and learning still gives hope to all 20 citizens." },
+      { to: "Tedi", title: "Archive Moment", text: "To Tedi: You continue to write our chronicle in 2026. Even if you wrote a bit less than last year, every single entry keeps our memory safe and gives the land a book of life." },
+      { to: "Jeoc", title: "Founder Greeting", text: "To Jeoc: You are one of the most important people. This door remembers your spirit with sparkling water and lollipops. In 2026, your ideas still connect Group 1, Group 2, and Group 3." },
+      { to: "Ticklemachine", title: "Referee Greeting", text: "To Ticklemachine: You are the referee for all our league days in 2026. This door remembers your motto: 'The smartest wins, but rules must be clear.' You keep games fair and fun." },
+      { to: "Kermit", title: "Vice Reporter", text: "To Kermit: You report about the many Preply, Champions, and Loser's League days in 2026. This door thanks you for making facts easy and fun." },
+      { to: "Rainbow", title: "Reporter Greeting", text: "To Rainbow: You are the reporter. This door thanks you for tracking the 2026 election polls and bringing news and analysis to all three groups." },
+      { to: "Ducky", title: "Culture Moment", text: "To Ducky: You bring music and culture to every meeting. This door gives you a brand-new lyric for 2026: 'From Group 1 to Group 3, our melody flies – Preply Country dreams under bright winter skies!'" },
+      { to: "Chickeny", title: "Family Greeting", text: "To Chickeny: You are part of Group 1. This door thanks you for your great energy in 2026. You make the group strong and warm." },
+      { to: "Samuel", title: "Notes Writer & Song Creator", text: "To Samuel: In 2026, you took over as our new Notes Writer and also created the 4-minute and 36-second song 'Don't celebrate prematurely!' on Suno! You keep our records and leagues sharp." },
+      { to: "Bob", title: "Group 2 Moment", text: "To Bob: You are in Group 2. This door remembers your calm way in 2026. You help balance talks between Group 1, Group 2, and Group 3." },
+      { to: "The Bear", title: "League Scene", text: "To The Bear: You play in the Loser's League across our many 2026 seasons. This door remembers how you use humor and knowledge to win. You show real strength in play." },
+      { to: "Arsene Wenger", title: "Group 3 Citizen", text: "To Arsene Wenger: Together with your husband Roly Mo, you form Group 3 – the smallest group in Preply Country! Thank you for bringing wisdom, partnership, and humor to our community in 2026." },
+      { to: "Roly Mo", title: "Group 3 & Past Scribe", text: "To Roly Mo: As part of our married couple in Group 3 alongside Arsene Wenger, you bring unity to Preply Country. This door also remembers your time as our former Notes Writer before Samuel took over this year." },
+      { to: "Kevin", title: "20th Citizen Welcome", text: "To Kevin: You became the 20th citizen of Preply Country in January/February 2026 and joined Group 2! Welcome to your very first Advent Calendar. We are happy you are part of our land." },
+      { to: "Jeoc", title: "Song Idea", text: "To Jeoc: This door gives a cheer song hook for 2027: 'Preply Country, we are ready – with knowledge and joy every day!' You bring music to the land." },
+      { to: "Tedi", title: "Archive Tip", text: "To Tedi: Even with fewer entries this year, your chronicle is gold! Make sure to add the December 4 election and the Turtle King debate from August 14!" },
+      { to: "Lili", title: "Loser’s League", text: "To Lili: With so many Preply and Loser’s League seasons every year, this door cheers you on: 'Keep playing smart and win the next league! Everyone believes in you.'" },
+      { to: "Samuel", title: "Question Master & Scribe", text: "To Samuel: Between taking notes for our meetings and reminding everyone 'Don't celebrate prematurely!', you make every citizen smarter in 2026." },
+      { to: "Bob", title: "Team Spirit", text: "To Bob: This door thanks you for welcoming Kevin into Group 2 this year. Your peaceful spirit helps all 20 citizens feel at home. Merry Christmas!" },
+      { to: "Australia", title: "De Facto Finance Minister", text: "To Australia: This door celebrates you becoming De Facto Finance Minister in September 2026! Next year, you will teach even more English and be the Whiteboard and Canvas opener again. Happy New Year!" }
+    ];
+
+    const calendar = document.getElementById("calendar");
+    const output = document.getElementById("output");
+
+    // Create 26 doors
+    for (let i = 1; i <= 26; i++) {
+      const door = document.createElement("div");
+      door.className = "door";
+      door.textContent = i;
+      door.addEventListener("click", () => {
+        const content = DOOR_CONTENT[i - 1];
+        if (content) {
+          output.innerHTML = `<strong>${content.title}</strong><br>${content.text}`;
+        } else {
+          output.textContent = "No content for this door.";
+        }
+      });
+      calendar.appendChild(door);
+    }
+  </script>
+</body>
+</html>
